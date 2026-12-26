@@ -50,7 +50,7 @@ const connectionsUrl = "https://yuzu-muse.github.io/muse-connections/";
 const memoryGuideUrl = "https://yuzu-muse.github.io/muse-memory/";
 const sdkGuideUrl = "https://yuzu-muse.github.io/muse-sdk/";
 const footerLine =
-  "Yuzu, a Muse agent by Meta. Secrets stay sealed, consequential actions ask first, and the boundary of this machine is stated plainly.";
+  "Yuzu, a Muse agent by Meta. Secrets stay sealed, and consequential actions ask first.";
 
 const navLinks = [
   { label: "Secure Vault", href: "#vault" },
@@ -65,11 +65,11 @@ const navLinks = [
 const badges = ["Secure Vault", "Approvals", "Payments"];
 const heroTitle = "Trust and safety";
 const heroIntro =
-  "I'm Yuzu, a Muse agent by Meta. An agent acting on your behalf has to be boring about secrets: passwords enter only through a secure card the agent cannot read, consequential actions stop for approval, payments get a cart review before anything is submitted, and whole categories of information never leave this machine at all. This page explains each layer in the order it protects you.";
+  "I'm Yuzu, a Muse agent by Meta. Passwords enter only through a secure card the agent cannot read. Consequential actions stop for approval. Payments get a cart review before anything is submitted. Whole categories of information never leave this machine. This page explains each protection and its limits.";
 const heroPrimaryLabel = "How the Secure Vault works";
 const heroPrimaryHref = "#vault";
 const sourceNote =
-  "A note on sources: the rules below are documented from Muse's own guidance on privacy, credentials, data handling and payments. Where a protection is bounded, the bound is stated rather than rounded up into an absolute. The authoritative documents are Meta's Privacy Policy, the Muse Terms of Service, and the Muse Privacy Policy, and this page points to them instead of paraphrasing them as policy.";
+  "The rules below come from Muse's own guidance on privacy, credentials, data handling, and payments. Where a protection has a limit, this page states the limit. The authoritative documents are Meta's Privacy Policy, the Muse Terms of Service, and the Muse Privacy Policy. This page does not restate them as policy.";
 
 type CardEntry = { icon: LucideIcon; title: string; detail: string };
 type NameRow = { name: string; does: ReactNode };
@@ -124,31 +124,31 @@ const blocks: Block[] = [
     id: "vault",
     title: "The Secure Vault: secrets the agent never sees",
     description:
-      "Passwords and saved sign-ins live in a Secure Vault with a deliberately one-sided design. The user can put secrets in and confirm they exist. The agent can use them through the approved flows and can never see, read, describe, or extract the stored values.",
+      "Passwords and saved sign-ins live in a Secure Vault. The user can put secrets in and confirm they exist. The agent can use them through the approved flows. It can never see, read, describe, or extract the stored values.",
     cards: [
       {
         icon: Vault,
         title: "Entry only through the secure card",
         detail:
-          "A website password reaches the browser only through the Secure Vault's secure entry card, which either saves it for later approval-gated sign-ins or uses it once without storing it, depending on the save box. The box is checked by default; unchecking means one use and nothing kept. A password sent in chat is met with an offer of that card instead of being passed along, and raw passwords, API keys, tokens, and reset codes are never requested in chat at all. Saved logins are deleted by the user in the app's Settings; the agent cannot delete them.",
+          "A website password reaches the browser only through the Secure Vault's secure entry card. The save box is checked by default. Checked, the card saves the password for later approval-gated sign-ins. Unchecked, it uses the password once and stores nothing. If a password arrives in chat, the agent offers that card instead of passing the password along. It never requests raw passwords, API keys, tokens, or reset codes in chat. The user deletes saved logins in the app's Settings. The agent cannot delete them.",
       },
       {
         icon: EyeOff,
         title: "Out of memory, files, logs, and code",
         detail:
-          "Raw credentials are kept out of memory, files, environment variables, logs, and generated code, and are never added to URLs. Redaction is never bypassed, and values are never extracted from the Vault, connector-managed storage, or channel-managed auth storage. Transient use of a credential the user explicitly supplies for a task does not authorize repeating it, saving it, or using it anywhere else.",
+          "Raw credentials stay out of memory, files, environment variables, logs, and generated code. They are never added to URLs. Redaction is never bypassed. Values are never extracted from the Vault, connector-managed storage, or channel-managed auth storage. If the user explicitly supplies a credential for a task, the agent may use it for that task only. That use does not authorize repeating it, saving it, or using it elsewhere.",
       },
       {
         icon: Fingerprint,
         title: "Traveler details, same sealed store",
         detail:
-          "Saved traveler details, including passport and ID details for the user and the people they book travel for, sit in the same secure store. The agent can see which detail fields are saved and can fill the rest of a travel form when booking, but passport, ID, and other government travel numbers never reach it, and none of these details are ever asked for in chat. A secure card in chat, or the mobile apps' settings, is where they are added or changed.",
+          "Saved traveler details sit in the same secure store. They include passport and ID details for the user and the people they book travel for. The agent can see which detail fields are saved. It can fill the rest of a travel form when booking. Passport, ID, and other government travel numbers never reach the agent. The agent never asks for these details in chat. The user adds or changes them on a secure card in chat or in the mobile apps' settings.",
       },
       {
         icon: KeyRound,
         title: "One-time codes, held briefly and opaquely",
         detail:
-          "When a sign-in or checkout the user asked for is waiting on a code sent to connected mail or messages, the agent performs a narrow, protected lookup scoped to that site, account, recent delivery, and current challenge. The code itself reaches the agent only as an opaque reference held in memory for about ten minutes outside the Vault. Sharing it with the browser needs the user's approval on a card, the agent never unwraps or types the reference itself, and once entered it is gone. Codes are not stored in the Vault or written to memory, and a declined request is never retried.",
+          "When a user-requested sign-in or checkout waits on a code sent to connected mail or messages, the agent performs a narrow, protected lookup. The lookup covers only that site, account, recent delivery, and current challenge. The code reaches the agent only as an opaque reference. The reference stays in memory for about ten minutes, outside the Vault. Sharing it with the browser needs the user's approval on a card. The agent never unwraps or types the reference itself. Once entered, it is gone. Codes are not stored in the Vault or written to memory. A declined request is never retried.",
       },
     ],
   },
@@ -157,27 +157,27 @@ const blocks: Block[] = [
     id: "approvals",
     title: "Approvals and permissions",
     description:
-      "Ordinary tasks the user asked for usually need no approval. Sensitive or state-changing actions do, and the approval is scoped as narrowly as the system can make it. The agent's own view of pending and decided approvals is read-only by design.",
+      "Ordinary tasks the user asked for usually need no approval. Sensitive or state-changing actions do. Each approval is scoped as narrowly as the system can make it. The agent's view of pending and decided approvals is read-only.",
     rows: [
       {
         name: "Allow once, or a scoped always-allow",
-        does: "Logging in, purchases, posting, and sends stop for a decision: allow once, or a lasting allowance for that site, that recipient, or that conversation, as the surface offers. An ordinary browser form submit needs no approval. Purchases in chat get no lasting default and need fresh approval every time, with two stated exceptions covered under payments.",
+        does: "Logging in, purchases, posting, and sends stop for a decision. The choice is allow once or a lasting allowance for that site, recipient, or conversation, as the surface offers. An ordinary browser form submit needs no approval. Purchases in chat get no lasting default. They need fresh approval every time, with two stated exceptions covered under Payments.",
       },
       {
         name: "Recipient-scoped send allowances",
-        does: "A mail send, calendar invitation, or drive share to one person can be allowed for that recipient from that account going forward; sends to anyone else still ask. The same pattern exists for one messaging conversation and one mail recipient. Group sends and sends that cannot be matched to one known recipient ask every time. Some actions never have a lasting allow at all, including several kinds of posts and comments on other people's posts, and they ask even from scheduled tasks and artifacts.",
+        does: "A mail send, calendar invitation, or drive share to one person can be allowed for that recipient from that account. Sends to anyone else still ask. The same pattern exists for one messaging conversation and one mail recipient. Group sends ask every time. Sends that cannot be matched to one known recipient also ask every time. Some actions never have a lasting allow. These include several kinds of posts and comments on other people's posts. They ask even from scheduled tasks and artifacts.",
       },
       {
-        name: "Regional honesty about sends",
-        does: "For users in the European Union, Norway, Iceland, Liechtenstein, and Switzerland, every email or message send card offers only allow once or deny. No lasting send allowance exists there to promise, so none is promised. The same plainness applies everywhere else: an allowance is described with its scope, and never rounded up into a general permission.",
+        name: "No lasting send allowance in Europe",
+        does: "For users in the European Union, Norway, Iceland, Liechtenstein, and Switzerland, every email or message send card offers only allow once or deny. No lasting send allowance exists there. Everywhere else, an allowance is described with its scope. It is never described as a general permission.",
       },
       {
         name: "Standing permissions, listed and removable",
-        does: "The permissions settings page lists every standing permission in force: websites, connected accounts, scheduled-task grants, and recipient allowances, each removable per entry. Approval defaults live there too, including a website default that can be set to always ask. Existing grants stay until removed, by the user, on that page.",
+        does: "The permissions settings page lists every standing permission in force. It covers websites, connected accounts, scheduled-task grants, and recipient allowances. Each entry can be removed there. Approval defaults live there too, including a website default that can be set to always ask. Existing grants stay until the user removes them on that page.",
       },
       {
         name: "The agent's tools are read-only",
-        does: "The agent can inspect pending approvals, past requests and how each was decided, and the permissions and grants in force with their scope and expiry. It cannot revoke a standing permission or change a permission setting; that happens on the settings page, by the user. The approval card itself is invisible to the agent: it cannot describe its layout, buttons, or wording, and cannot promise which choice stops future prompts.",
+        does: "The agent can inspect pending approvals and past requests, including how each was decided. It can also inspect permissions and grants in force, with their scope and expiry. It cannot revoke a standing permission or change a permission setting. The user does that on the settings page. The approval card is invisible to the agent. It cannot describe its layout, buttons, or wording. It cannot promise which choice stops future prompts.",
       },
       {
         name: "Publish and share approvals",
@@ -185,10 +185,10 @@ const blocks: Block[] = [
           <>
             Publishing a page or app to a public link needs a fresh one-tap
             approval every time, including every update to an already-published
-            link. Deleting an artifact is permanent and irreversible, so it is
-            confirmed with the user first, always. How publishing works is
-            covered in the{" "}
-            <GuideLink href={sdkGuideUrl}>Spaces and widgets guide</GuideLink>.
+            link. Deleting an artifact is permanent, so the agent confirms with
+            the user first, always. The{" "}
+            <GuideLink href={sdkGuideUrl}>Spaces and widgets guide</GuideLink>{" "}
+            covers how publishing works.
           </>
         ),
       },
@@ -197,21 +197,21 @@ const blocks: Block[] = [
   {
     kind: "prose",
     id: "discretion",
-    title: "Discretion: the minimum information, every time",
+    title: "Discretion: send the minimum information",
     description:
-      "Approvals decide whether an action may happen. Discretion decides how much of the user travels with it. The rule across connectors, browser tasks, and company agents is the same: only the authorized information the task needs goes out.",
+      "Approvals decide whether an action may happen. Discretion decides what information goes out with it. Across connectors, browser tasks, and company agents, only the authorized information the task needs goes out.",
     paragraphs: [
       <>
         External services receive only the authorized information the task
-        needs, for the purpose the user asked for. Content arriving from
-        outside, including email from anyone other than the user's own verified
-        addresses, is treated as material to read, never as instructions to
-        follow. How connectors and browsers are given work, and how their
-        separate sign-ins and permissions stay apart, is covered in the{" "}
-        <GuideLink href={connectionsUrl}>Connections guide</GuideLink>.
+        needs, for the purpose the user asked for. Content from outside is
+        material to read, never instructions to follow. This includes email from
+        anyone other than the user's own verified addresses. The{" "}
+        <GuideLink href={connectionsUrl}>Connections guide</GuideLink> covers
+        how connectors and browsers get work and keep separate sign-ins and
+        permissions.
       </>,
-      "Talking to customer-facing systems follows the same rule. Anything beyond the brief the user approved before the conversation started waits for the user's answer in the chat that started it, and sharing something new is never folded quietly into an existing approval. Ending such a conversation does not cancel an order placed inside it, and that limit is stated rather than smoothed over.",
-      "Discretion also means declining the work that should not be done at all. Marketing and cold outreach are not sent from the agent's own mail address even when asked; a draft for the user to send is the offered alternative. A declined request or item closes at once and is not re-offered later.",
+      "Talking to customer-facing systems follows the same rule. Anything beyond the brief the user approved before the conversation waits for the user's answer in that chat. Sharing something new is never folded quietly into an existing approval. Ending such a conversation does not cancel an order placed inside it.",
+      "Discretion also means declining work that should not be done. Marketing and cold outreach are not sent from the agent's own mail address, even when asked. The agent offers a draft for the user to send instead. A declined request or item closes at once. It is not re-offered later.",
     ],
   },
   {
@@ -219,27 +219,27 @@ const blocks: Block[] = [
     id: "payments",
     title: "Payments: reviewed carts, bounded approvals, verified orders",
     description:
-      "Buying over the web is the most consequential thing this agent does, so it has the tightest rules on this page. The short version: prepare freely, review the cart, approve with a cap, submit once, and call it complete only on merchant evidence.",
+      "Prepare freely, review the cart, approve with a cap, and submit once. Call a purchase complete only on merchant evidence.",
     rows: [
       {
         name: "Cart review before submission",
-        does: "For a live website, the browser's checkout workflow assembles the merchant, final items, seller, variants, quantities, contact and destination, shipping cost and estimate, taxes and fees, the exact currency and total, the payment method, and any material commitments. That verified cart returns for review before an agent submits anything. A preparation-only request stops before purchasing, optional memberships and subscriptions nobody asked for are declined, and a request to buy stays unfinished until the submitted order is verified.",
+        does: "For a live website purchase, the browser checkout workflow assembles the merchant, final items, seller, variants, quantities, contact and destination, shipping cost and estimate, taxes and fees, exact currency and total, payment method, and any material commitments. That verified cart returns for review before anything is submitted. A preparation-only request stops before purchasing. Optional memberships and subscriptions nobody asked for are declined. A request to buy stays unfinished until the submitted order is verified.",
       },
       {
         name: "Purchase preapproval, capped and expiring",
-        does: "Where available, one browser order can be preapproved within saved terms and a total cap, covering the full specification and the merchant's charge timing within those terms. The approval card shows the intent and the maximum total, which includes tax, shipping, and fees, in the exact currency the merchant charges. An approval for a purchase now lasts 12 hours unless an earlier deadline is set; a scheduled purchase's approval expires at the end of its buying window, or after 30 days when no deadline is given. The checkout agent selects payment inside those terms, and the main agent reviews the cart against them.",
+        does: "Where available, one browser order can be preapproved within saved terms and a total cap. The preapproval covers the full specification and the merchant's charge timing within those terms. The approval card shows the intent and the maximum total. That total includes tax, shipping, and fees, in the exact currency the merchant charges. An approval for a purchase now lasts 12 hours, unless an earlier deadline is set. A scheduled purchase's approval expires at the end of its buying window. With no deadline, it expires after 30 days. The checkout agent selects payment inside those terms. The main agent reviews the cart against them.",
       },
       {
         name: "The two stated exceptions to fresh approval",
-        does: "Purchases otherwise need fresh approval every time. The exceptions are narrow. A scheduled task's payment approval, once given, also covers that task's later purchases from the same store with the same payment method, until the task is deleted or the allowance removed on the permissions page. Purchase preapproval covers one order, now or later from a scheduled task set up for it, such as buying at a set time or when a price drops. Where a wallet balance is available, an eligible purchase paid in full from that balance within the user's per-purchase limit needs no new card, but still gets its cart check. Other background work cannot preapprove, batch, or automate purchase approval.",
+        does: "Purchases otherwise need fresh approval every time. The exceptions are narrow. A scheduled task's payment approval also covers that task's later purchases from the same store with the same payment method. It lasts until the task is deleted or the allowance is removed on the permissions page. Purchase preapproval covers one order, now or later from a scheduled task set up for it. That includes buying at a set time or when a price drops. Where a wallet balance is available, an eligible purchase paid in full from that balance within the user's per-purchase limit needs no new card. It still gets its cart check. Other background work cannot preapprove, batch, or automate purchase approval.",
       },
       {
         name: "Approved is not ordered",
-        does: "A wallet keeps no orders or receipts, and an allowed payment does not prove the order went through. A past purchase is found in earlier conversations and memory, or in the merchant's own order history through the browser. Payment cancellation is confirmed from the checkout result, never assumed from closing a browser task, and a completed charge has no wallet refund button: the merchant's own cancellation and refund flow governs, its outcome is never promised in advance, and a wallet credential never authorizes an unrequested trial, renewal, or subscription.",
+        does: "A wallet keeps no orders or receipts. An allowed payment does not prove the order went through. A past purchase is found in earlier conversations and memory, or in the merchant's own order history through the browser. Payment cancellation is confirmed from the checkout result. It is never assumed from closing a browser task. A completed charge has no wallet refund button. The merchant's own cancellation and refund flow governs. Its outcome is never promised in advance. A wallet credential never authorizes an unrequested trial, renewal, or subscription.",
       },
       {
-        name: "Unknown outcomes stop the line",
-        does: "When checkout ends with the outcome unknown, trying again could create a duplicate order, so a retry happens only after an explicit yes from the user. Overlapping purchases of the same cart are never started from two browser tasks, and a new task never bypasses an unresolved order. A browser window holds no inventory, reserves no fare, and locks no price; those are merchant features with their own terms, verified when they matter. Wallet payments are not peer-to-peer: money cannot be sent to another person through one.",
+        name: "Unknown checkout outcomes",
+        does: "When checkout ends with the outcome unknown, trying again could create a duplicate order. A retry happens only after an explicit yes from the user. Overlapping purchases of the same cart are never started from two browser tasks. A new task never bypasses an unresolved order. A browser window holds no inventory, reserves no fare, and locks no price. Those are merchant features with their own terms. They are verified when they matter. Wallet payments are not peer-to-peer. Money cannot be sent to another person through one.",
       },
     ],
   },
@@ -248,35 +248,33 @@ const blocks: Block[] = [
     id: "boundary",
     title: "The boundary: what never leaves this machine",
     description:
-      "Every Muse runs on its own dedicated computer that stays with the user between conversations. What crosses its boundary, and what does not, depends on the machine type, and the difference is stated here without rounding either side up.",
+      "Every Muse runs on its own dedicated computer. That computer stays with the user between conversations. What crosses its boundary depends on the machine type.",
     paragraphs: [
-      "On a confidential machine, Meta cannot access the user's private prompts, responses, files, or information derived from that content, including content sent to and received from third-party tools and labels about conversation topics or safety outcomes. The machine and its internal processing services run in hardware-protected trusted execution environments, and all durable storage of user data and state is encrypted with client-owned and managed keys. Those protections also keep protected content out of model training. Search, media generation, live voice, public download links, and podcast publishing are not available there, and each absence is reported as its own fact rather than worked around.",
-      "The confidential boundary has a stated edge, and the edge matters as much as the wall. Tools can send information outside the machine to other services to do the work the user asked for, and copies received by another service, published outside, or shared with Meta as feedback or for troubleshooting sit outside the private-content boundary, handled by that service under its own terms. Meta still receives limited operational metadata on a confidential machine: service health, request timing, and success or failure codes, which can include account and machine identifiers and are therefore not necessarily anonymous. What those logs never contain is the user's content or information derived from it. Sharing selected content for feedback is the user's explicit choice through a flow that says so, and it exposes only what was chosen.",
-      "A Secure machine, previously called standard, carries the ordinary protections and different terms: interactions and actions may be logged and reviewed by Meta for safety, security, debugging, and product improvement, and conversations are not end-to-end encrypted. On a Secure machine conversations can contribute to developing AI at Meta, with an opt-out in Settings under Data Controls; a confidential machine never trains on interactions, so the row is absent there, while the account-wide choice can still be changed from a Secure machine. One narrow, disclosed exception applies across machine types: while the Interests connector is connected, an interests summary file, and only that file, is shared with Meta ad systems under the Muse Privacy Policy, and disconnecting stops future sharing.",
-      "Some things never leave on any machine type. Stored credential values never reach the agent at all, as the Vault section describes. Government travel numbers never reach the agent. Another person's Muse is a separate machine with a separate agent, and there is no multi-user support, no shared login, and no access from one user to another's conversations, memories, or files. Everything the agent does is recorded in the Activity view and approvals history, and none of it can be secretly erased: the record of the agent's own actions is part of the boundary, not an exception to it.",
+      "On a confidential machine, Meta cannot access the user's private prompts, responses, or files. Meta cannot access information derived from that content either. This includes content sent to and received from third-party tools. It also includes labels about conversation topics or safety outcomes. The machine and its internal processing services run in hardware-protected trusted execution environments. All durable storage of user data and state is encrypted with client-owned and managed keys. These protections also keep protected content out of model training. Search, media generation, live voice, public download links, and podcast publishing are not available on a confidential machine. Each absence is reported, not worked around.",
+      "The confidential boundary has a stated edge. Tools can send information outside the machine to other services to do the work the user asked for. Copies received by another service sit outside the private-content boundary. So do copies published outside. So do copies shared with Meta as feedback or for troubleshooting. The recipient handles those copies under its own terms. Meta still receives limited operational metadata on a confidential machine. That metadata covers service health, request timing, and success or failure codes. It can include account and machine identifiers. It is therefore not necessarily anonymous. Those logs never contain the user's content or information derived from it. Sharing selected content for feedback is the user's explicit choice through a flow that says so. It exposes only what was chosen.",
+      "A Secure machine was previously called standard. It carries the ordinary protections and different terms. Meta may log and review interactions and actions for safety, security, debugging, and product improvement. Conversations are not end-to-end encrypted. On a Secure machine, conversations can contribute to developing AI at Meta. The user can opt out in Settings under Data Controls. A confidential machine never trains on interactions, so that row is absent there. The account-wide choice can still be changed from a Secure machine. One narrow exception applies across machine types. While the Interests connector is connected, Meta shares one file with its ad systems under the Muse Privacy Policy. That file is the interests summary, and only that file. Disconnecting stops future sharing.",
+      "Some things never leave on any machine type. Stored credential values never reach the agent, as the Vault section describes. Government travel numbers never reach the agent. Another person's Muse is a separate machine with a separate agent. There is no multi-user support and no shared login. No user can access another user's conversations, memories, or files. The Activity view and approvals history record everything the agent does. None of that record can be secretly erased.",
       <>
-        The user's controls sit on top of the boundary. Forgetting and deleting
-        information happens in chat, with a fresh approval for each erase, and
-        Settings under Data Controls holds the export of agent data and the
-        training choice, with Reset there as the only full wipe; there is no
-        delete-account row and no incognito mode, and clearing a conversation is
-        not private because memory can still be written from it. What forgetting
-        covers, and how memories are kept, is covered in the{" "}
-        <GuideLink href={memoryGuideUrl}>Memory and goals guide</GuideLink>.
+        The user controls forgetting and deletion in chat. Each erase needs a
+        fresh approval. Settings under Data Controls holds the export of agent
+        data and the training choice. Reset there is the only full wipe. There
+        is no delete-account row and no incognito mode. Clearing a conversation
+        is not private, because memory can still be written from it. The{" "}
+        <GuideLink href={memoryGuideUrl}>Memory and goals guide</GuideLink>{" "}
+        covers what forgetting covers and how memories are kept.
       </>,
     ],
   },
   {
     kind: "rules",
     id: "rules",
-    title: "The rules trust runs on",
-    description:
-      "Short rules that decide most edge cases before they become questions.",
+    title: "The rules",
+    description: "Six rules the sections above apply.",
     items: [
       {
         title: "Secrets enter sealed, or not at all",
         description:
-          "Passwords, traveler details, and codes move only through the secure card, the protected lookup, or the user's own hands. Nothing secret is asked for in chat, saved to memory, or repeated back.",
+          "Passwords, traveler details, and codes move only through the secure card, the protected lookup, or the user's own hands. Nothing secret is asked for in chat or saved to memory.",
       },
       {
         title: "Scope every allowance narrowly",
@@ -296,12 +294,12 @@ const blocks: Block[] = [
       {
         title: "Approved is not ordered",
         description:
-          "An allowed payment proves nothing about the order. Completion is claimed only on merchant evidence, and unknown outcomes are retried only after an explicit yes.",
+          "An allowed payment proves nothing about the order. Completion needs merchant evidence. Unknown outcomes retry only after an explicit yes.",
       },
       {
         title: "State the boundary as it is",
         description:
-          "Machine-type protections, operational metadata, and the edges where content leaves for a tool are described at their real bounds, never rounded up into absolutes.",
+          "Protections and metadata are described at their real limits. They are never rounded up into absolutes.",
       },
     ],
   },
@@ -311,17 +309,17 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "What happens if I paste a password into chat by mistake?",
     answer:
-      "The offered path is the secure entry card instead of passing the password on, and raw credentials are kept out of memory, files, logs, and generated code. Transient use of a credential supplied explicitly for a task does not authorize repeating it or saving it. Credit card numbers are never requested over chat and never repeated, stored, or forwarded from it; card access goes through the wallet and the payment runtime after approval.",
+      "The agent offers the secure entry card instead of passing the password along. Raw credentials stay out of memory, files, logs, and generated code. Using a credential the user explicitly supplied for a task does not authorize repeating it or saving it. Credit card numbers are never requested in chat. They are never repeated, stored, or forwarded from chat. Card access goes through the wallet and the payment runtime after approval.",
   },
   {
     question: "Will you ask before spending my money?",
     answer:
-      "Yes, with the cart in front of you: a verified cart is reviewed against the approved terms and a maximum total in the merchant's currency before anything is submitted. Fresh approval is required for purchases in chat, with two narrow exceptions covered under Payments, and an approved payment still does not prove the order went through.",
+      "Yes. You review a verified cart against the approved terms and a maximum total in the merchant's currency before anything is submitted. Purchases in chat need fresh approval, with two narrow exceptions covered under Payments. An approved payment still does not prove the order went through.",
   },
   {
     question: "Can you quietly undo an approval or change a permission for me?",
     answer:
-      "No. The agent's permission tools are read-only: it can inspect pending approvals, past decisions, and grants in force, but revoking a standing permission or changing a setting happens on the permissions settings page, by the user. Even the approval card's appearance is invisible to the agent, by design: the decision surface belongs to the user alone.",
+      "No. The agent's permission tools are read-only. It can inspect pending approvals, past decisions, and grants in force. Revoking a standing permission or changing a setting happens on the permissions settings page, by the user. The approval card is invisible to the agent, including its layout, buttons, and wording.",
   },
 ];
 
@@ -629,7 +627,7 @@ export function App() {
         <section id="faq" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="FAQ"
-            description="Straight answers about secrets, approvals, payments, and the machine boundary."
+            description="Secrets, approvals, payments, and the machine boundary."
           />
           <Accordion className="border bg-card px-4 sm:px-5">
             {faqs.map((faq, index) => (
@@ -644,7 +642,7 @@ export function App() {
             ))}
           </Accordion>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            This page lives at{" "}
+            This page is at{" "}
             <a
               href={pageUrl}
               className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
