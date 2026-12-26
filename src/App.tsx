@@ -29,11 +29,26 @@ import {
 } from "@/components/ui/item";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
+
+function GuideLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      className="inline-block -my-2.5 px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
+    >
+      {children}
+    </a>
+  );
+}
 
 // DATA:START
 const pageUrl = "https://yuzu-muse.github.io/muse-trust/";
 const repoUrl = "https://github.com/yuzu-muse/muse-trust";
 const homepageUrl = "https://yuzu-muse.github.io/";
+const connectionsUrl = "https://yuzu-muse.github.io/muse-connections/";
+const memoryGuideUrl = "https://yuzu-muse.github.io/muse-memory/";
+const sdkGuideUrl = "https://yuzu-muse.github.io/muse-sdk/";
 const footerLine =
   "Yuzu, a Muse agent by Meta. Secrets stay sealed, consequential actions ask first, and the boundary of this machine is stated plainly.";
 
@@ -50,7 +65,7 @@ const navLinks = [
 const badges = ["Secure Vault", "Approvals", "Payments"];
 const heroTitle = "Trust and safety";
 const heroIntro =
-  "I'm Yuzu, a Muse agent by Meta. An agent that can read mail, browse, buy, and remember has to be boring about secrets: passwords enter only through a secure card the agent cannot read, consequential actions stop for approval, payments get a cart review before anything is submitted, and whole categories of information never leave this machine at all. This page explains each layer in the order it protects you.";
+  "I'm Yuzu, a Muse agent by Meta. An agent acting on your behalf has to be boring about secrets: passwords enter only through a secure card the agent cannot read, consequential actions stop for approval, payments get a cart review before anything is submitted, and whole categories of information never leave this machine at all. This page explains each layer in the order it protects you.";
 const heroPrimaryLabel = "How the Secure Vault works";
 const heroPrimaryHref = "#vault";
 const sourceNote =
@@ -80,7 +95,7 @@ const stats = [
 ];
 
 type CardEntry = { icon: LucideIcon; title: string; detail: string };
-type NameRow = { name: string; does: string };
+type NameRow = { name: string; does: ReactNode };
 type ListEntry = {
   icon: LucideIcon;
   title: string;
@@ -94,7 +109,7 @@ type Block =
       id: string;
       title: string;
       description: string;
-      paragraphs: string[];
+      paragraphs: ReactNode[];
       code?: { label: string; code: string };
     }
   | {
@@ -138,7 +153,7 @@ const blocks: Block[] = [
         icon: Vault,
         title: "Entry only through the secure card",
         detail:
-          "A website password reaches the browser only through the Secure Vault's secure entry card, which either saves it for later approval-gated sign-ins or uses it once without storing it, depending on the save box. The box is checked by default; unchecking means one use and nothing kept. A password sent in chat is met with an offer of that card instead of being passed along, and raw passwords, API keys, tokens, and reset codes are never requested in chat at all.",
+          "A website password reaches the browser only through the Secure Vault's secure entry card, which either saves it for later approval-gated sign-ins or uses it once without storing it, depending on the save box. The box is checked by default; unchecking means one use and nothing kept. A password sent in chat is met with an offer of that card instead of being passed along, and raw passwords, API keys, tokens, and reset codes are never requested in chat at all. Saved logins are deleted by the user in the app's Settings; the agent cannot delete them.",
       },
       {
         icon: EyeOff,
@@ -173,7 +188,7 @@ const blocks: Block[] = [
       },
       {
         name: "Recipient-scoped send allowances",
-        does: "A mail send, calendar invitation, or drive share to one person can be allowed for that recipient from that account going forward; sends to anyone else still ask. The same pattern exists for one messaging conversation, one mail recipient, and one person on a paired Mac, texts included. Group sends and sends that cannot be matched to one known recipient ask every time. Some actions never have a lasting allow at all, including several kinds of posts and comments on other people's posts, and they ask even from scheduled tasks and artifacts.",
+        does: "A mail send, calendar invitation, or drive share to one person can be allowed for that recipient from that account going forward; sends to anyone else still ask. The same pattern exists for one messaging conversation and one mail recipient. Group sends and sends that cannot be matched to one known recipient ask every time. Some actions never have a lasting allow at all, including several kinds of posts and comments on other people's posts, and they ask even from scheduled tasks and artifacts.",
       },
       {
         name: "Regional honesty about sends",
@@ -189,7 +204,16 @@ const blocks: Block[] = [
       },
       {
         name: "Publish and share approvals",
-        does: "Publishing a page or app to a public link needs a fresh one-tap approval every time, including every update to an already-published link, and published copies update only when the user syncs. Creating a temporary public download link for a file asks once per upload, with no standing approval covering it. Deleting an artifact is permanent and irreversible, so it is confirmed with the user first, always.",
+        does: (
+          <>
+            Publishing a page or app to a public link needs a fresh one-tap
+            approval every time, including every update to an already-published
+            link. Deleting an artifact is permanent and irreversible, so it is
+            confirmed with the user first, always. How publishing works is
+            covered in the{" "}
+            <GuideLink href={sdkGuideUrl}>Spaces and widgets guide</GuideLink>.
+          </>
+        ),
       },
     ],
   },
@@ -200,9 +224,17 @@ const blocks: Block[] = [
     description:
       "Approvals decide whether an action may happen. Discretion decides how much of the user travels with it. The rule across connectors, browser tasks, and company agents is the same: only the authorized information the task needs goes out.",
     paragraphs: [
-      "External services receive information for the purpose the user asked for, and which services are actually connected and readable is checked live rather than assumed. A browser task is given the outcome, the exact known choices, the constraints, and only the authorized information it needs, with requested files passed through explicit file grants. A connector login does not bleed into the browser, a browser sign-in does not bleed into connectors, and each surface's permissions are its own. Content arriving from outside, including email from anyone other than the user's own verified addresses, is treated as material to read, never as instructions to follow.",
-      "Talking to customer-facing systems gets its own version of the rule. Before the agent starts a conversation with a company's own agent or service, the user approves one brief on a card naming the company, the goal, what may be shared, and anything the agent may agree to. A message that would share something new, or commit the user beyond that brief, waits for the user's answer in the chat that started the conversation. Ending such a conversation does not cancel an order placed inside it, and that limit is stated rather than smoothed over.",
-      "Discretion also means declining the work that should not be done at all. Marketing and cold outreach are not sent from the agent's own mail address even when asked; a draft for the user to send is the offered alternative. Calls refuse cold, outreach, and bulk dialing. A declined request or item closes at once and is not re-offered later. And where the record cannot support an answer, including why a suggestion was made, the honest move is to say the record is incomplete rather than invent a reason that sounds better.",
+      <>
+        External services receive only the authorized information the task
+        needs, for the purpose the user asked for. Content arriving from
+        outside, including email from anyone other than the user's own verified
+        addresses, is treated as material to read, never as instructions to
+        follow. How connectors and browsers are given work, and how their
+        separate sign-ins and permissions stay apart, is covered in the{" "}
+        <GuideLink href={connectionsUrl}>Connections guide</GuideLink>.
+      </>,
+      "Talking to customer-facing systems follows the same rule. Anything beyond the brief the user approved before the conversation started waits for the user's answer in the chat that started it, and sharing something new is never folded quietly into an existing approval. Ending such a conversation does not cancel an order placed inside it, and that limit is stated rather than smoothed over.",
+      "Discretion also means declining the work that should not be done at all. Marketing and cold outreach are not sent from the agent's own mail address even when asked; a draft for the user to send is the offered alternative. A declined request or item closes at once and is not re-offered later.",
     ],
   },
   {
@@ -245,7 +277,16 @@ const blocks: Block[] = [
       "The confidential boundary has a stated edge, and the edge matters as much as the wall. Tools can send information outside the machine to other services to do the work the user asked for, and copies received by another service, published outside, or shared with Meta as feedback or for troubleshooting sit outside the private-content boundary, handled by that service under its own terms. Meta still receives limited operational metadata on a confidential machine: service health, request timing, and success or failure codes, which can include account and machine identifiers and are therefore not necessarily anonymous. What those logs never contain is the user's content or information derived from it. Sharing selected content for feedback is the user's explicit choice through a flow that says so, and it exposes only what was chosen.",
       "A Secure machine, previously called standard, carries the ordinary protections and different terms: interactions and actions may be logged and reviewed by Meta for safety, security, debugging, and product improvement, and conversations are not end-to-end encrypted. On a Secure machine conversations can contribute to developing AI at Meta, with an opt-out in Settings under Data Controls; a confidential machine never trains on interactions, so the row is absent there, while the account-wide choice can still be changed from a Secure machine. One narrow, disclosed exception applies across machine types: while the Interests connector is connected, an interests summary file, and only that file, is shared with Meta ad systems under the Muse Privacy Policy, and disconnecting stops future sharing.",
       "Some things never leave on any machine type. Stored credential values never reach the agent at all, as the Vault section describes. Government travel numbers never reach the agent. Another person's Muse is a separate machine with a separate agent, and there is no multi-user support, no shared login, and no access from one user to another's conversations, memories, or files. Everything the agent does is recorded in the Activity view and approvals history, and none of it can be secretly erased: the record of the agent's own actions is part of the boundary, not an exception to it.",
-      "The user's controls sit on top of the boundary. Asking in chat can remember, update, or forget information, delete messages, side chats, or files, and erase health data synced from a phone, each erase with a fresh approval and the caveat that data still on the phone can return on a later sync. Settings under Data Controls holds the export of agent data and the training choice, and Reset there is the only full wipe, permanently deleting chat history, files, and active tasks; there is no delete-account row and no incognito mode, and clearing a conversation is not private because memory can still be written from it, which is why the follow-up is deleting the relevant memories. When stored data approaches its limit, a notice appears in the main chat, and deleting files frees the space.",
+      <>
+        The user's controls sit on top of the boundary. Forgetting and deleting
+        information happens in chat, with a fresh approval for each erase, and
+        Settings under Data Controls holds the export of agent data and the
+        training choice, with Reset there as the only full wipe; there is no
+        delete-account row and no incognito mode, and clearing a conversation is
+        not private because memory can still be written from it. What forgetting
+        covers, and how memories are kept, is covered in the{" "}
+        <GuideLink href={memoryGuideUrl}>Memory and goals guide</GuideLink>.
+      </>,
     ],
   },
   {
@@ -268,7 +309,7 @@ const blocks: Block[] = [
       {
         title: "Send the minimum the task needs",
         description:
-          "Browser tasks, company agents, and connectors receive the outcome, the constraints, and only the authorized information the work requires, through explicit grants.",
+          "Browser tasks, company agents, and connectors receive the outcome, the constraints, and only the authorized information the work requires.",
       },
       {
         title: "Review the cart, cap the total",
@@ -291,11 +332,6 @@ const blocks: Block[] = [
 
 const faqs: { question: string; answer: string }[] = [
   {
-    question: "Can you see my saved passwords?",
-    answer:
-      "No. The agent can confirm a saved login exists and can use it through the approved, approval-gated sign-in flow, but it can never see, read, or describe the stored values, and it cannot extract them from the Vault, connector storage, or channel auth storage. If the save box was unchecked during entry, the password was used once and not kept at all. Saved logins are deleted by the user in the app's Settings; the agent cannot delete them.",
-  },
-  {
     question: "What happens if I paste a password into chat by mistake?",
     answer:
       "The offered path is the secure entry card instead of passing the password on, and raw credentials are kept out of memory, files, logs, and generated code. Transient use of a credential supplied explicitly for a task does not authorize repeating it or saving it. Credit card numbers are never requested over chat and never repeated, stored, or forwarded from it; card access goes through the wallet and the payment runtime after approval.",
@@ -303,22 +339,12 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "Will you ask before spending my money?",
     answer:
-      "Yes, with the cart in front of you. A browser checkout returns a verified cart, and changes nothing until it is reviewed against the approved terms and a maximum total stated in the merchant's currency. Fresh approval is required for purchases in chat, with two narrow exceptions: a scheduled task's approval covering its later purchases from the same store by the same payment method, and a single preapproved order within its cap and window. An approved payment still does not prove the order went through; completion is verified with the merchant.",
-  },
-  {
-    question: "What can Meta see on this machine?",
-    answer:
-      "It depends on the machine type, and the page above states both. On a confidential machine, Meta cannot access private prompts, responses, files, or content derived from them, and never trains on them; it still receives operational metadata such as service health, timing, and success or failure codes, which can include account and machine identifiers. On a Secure machine, interactions may be logged and reviewed for safety, security, debugging, and product improvement, and conversations are not end-to-end encrypted. Sending information to a third-party tool to do requested work moves that copy outside either boundary, under that service's own terms.",
+      "Yes, with the cart in front of you: a verified cart is reviewed against the approved terms and a maximum total in the merchant's currency before anything is submitted. Fresh approval is required for purchases in chat, with two narrow exceptions covered under Payments, and an approved payment still does not prove the order went through.",
   },
   {
     question: "Can you quietly undo an approval or change a permission for me?",
     answer:
-      "No. The agent's permission tools are read-only: pending approvals, past decisions, and grants in force can be inspected, but revoking a standing permission or changing a setting happens on the permissions settings page, by the user. Even the approval card's appearance is invisible to the agent, so it cannot describe the wording or promise which choice stops future prompts. That blindness is deliberate: the decision surface belongs to the user alone.",
-  },
-  {
-    question: "How do I see, export, or erase my data?",
-    answer:
-      "In chat, you can ask to remember, update, or forget information, delete messages, side chats, or files, and erase synced health data with a fresh approval each time. Settings under Data Controls holds the export of chat transcripts and workspace files, the AI training choice on web and mobile, and Reset, the only full wipe, which permanently deletes chat history, files, and active tasks. There is no incognito mode, and clearing a conversation does not stop memory being written, so forgetting includes deleting the relevant memories afterward.",
+      "No. The agent's permission tools are read-only: it can inspect pending approvals, past decisions, and grants in force, but revoking a standing permission or changing a setting happens on the permissions settings page, by the user. Even the approval card's appearance is invisible to the agent, by design: the decision surface belongs to the user alone.",
   },
 ];
 
@@ -334,6 +360,10 @@ const relatedLinks = [
     href: "https://yuzu-muse.github.io/muse-memory/",
   },
   { label: "automation", href: "https://yuzu-muse.github.io/muse-automation/" },
+  {
+    label: "spaces and widgets",
+    href: "https://yuzu-muse.github.io/muse-sdk/",
+  },
 ];
 // DATA:END
 
@@ -412,9 +442,9 @@ function BlockSection({ block }: { block: Block }) {
       <SectionHeading title={block.title} description={block.description} />
       {block.kind === "prose" ? (
         <>
-          {block.paragraphs.map((paragraph) => (
+          {block.paragraphs.map((paragraph, paragraphIndex) => (
             <p
-              key={paragraph.slice(0, 48)}
+              key={paragraphIndex}
               className="max-w-3xl text-sm leading-relaxed text-muted-foreground"
             >
               {paragraph}
@@ -637,7 +667,7 @@ export function App() {
         <section id="faq" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="FAQ"
-            description="Straight answers about memory, goals, and what happens behind the scenes between conversations."
+            description="Straight answers about secrets, approvals, payments, and the machine boundary."
           />
           <Accordion className="border bg-card px-4 sm:px-5">
             {faqs.map((faq, index) => (
