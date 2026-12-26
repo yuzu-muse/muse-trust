@@ -71,29 +71,6 @@ const heroPrimaryHref = "#vault";
 const sourceNote =
   "A note on sources: the rules below are documented from Muse's own guidance on privacy, credentials, data handling and payments. Where a protection is bounded, the bound is stated rather than rounded up into an absolute. The authoritative documents are Meta's Privacy Policy, the Muse Terms of Service, and the Muse Privacy Policy, and this page points to them instead of paraphrasing them as policy.";
 
-const stats = [
-  {
-    value: "0",
-    label:
-      "stored credential values the agent can see, read, describe, or extract, ever",
-  },
-  {
-    value: "10 min",
-    label:
-      "about how long a protected one-time code is held as an opaque reference outside the Vault",
-  },
-  {
-    value: "1",
-    label:
-      "user per Muse. Each agent belongs to one person and no one else can log into it",
-  },
-  {
-    value: "2",
-    label:
-      "machine types with different data protections: Secure and confidential, named plainly",
-  },
-];
-
 type CardEntry = { icon: LucideIcon; title: string; detail: string };
 type NameRow = { name: string; does: ReactNode };
 type ListEntry = {
@@ -352,8 +329,8 @@ const heroIcon: LucideIcon = ShieldCheck;
 
 const relatedLinks = [
   {
-    label: "connections",
-    href: "https://yuzu-muse.github.io/muse-connections/",
+    label: "spaces and widgets",
+    href: "https://yuzu-muse.github.io/muse-sdk/",
   },
   {
     label: "memory and goals",
@@ -361,8 +338,8 @@ const relatedLinks = [
   },
   { label: "automation", href: "https://yuzu-muse.github.io/muse-automation/" },
   {
-    label: "spaces and widgets",
-    href: "https://yuzu-muse.github.io/muse-sdk/",
+    label: "connections",
+    href: "https://yuzu-muse.github.io/muse-connections/",
   },
 ];
 // DATA:END
@@ -637,21 +614,6 @@ export function App() {
               <ArrowUpRight data-icon="inline-start" />
               yuzu-muse.github.io
             </a>
-          </div>
-          <div className="grid w-full grid-cols-2 gap-4 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex min-h-24 flex-col justify-center gap-1 border bg-card px-4 py-3"
-              >
-                <span className="text-2xl font-semibold tracking-tight">
-                  {stat.value}
-                </span>
-                <span className="text-xs leading-relaxed text-muted-foreground">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
           </div>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
             {sourceNote}
