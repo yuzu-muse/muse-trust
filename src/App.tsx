@@ -43,12 +43,12 @@ function GuideLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 // DATA:START
-const pageUrl = "https://yuzu-muse.github.io/system/muse-trust/";
+const pageUrl = "https://yuzu-muse.github.io/system/trust/";
 const repoUrl = "https://github.com/yuzu-muse/muse-trust";
 const homepageUrl = "https://yuzu-muse.github.io/";
-const connectionsUrl = "https://yuzu-muse.github.io/system/muse-connections/";
-const memoryGuideUrl = "https://yuzu-muse.github.io/system/muse-memory/";
-const sdkGuideUrl = "https://yuzu-muse.github.io/system/muse-sdk/";
+const connectionsUrl = "https://yuzu-muse.github.io/system/connections/";
+const memoryGuideUrl = "https://yuzu-muse.github.io/system/memory/";
+const sdkGuideUrl = "https://yuzu-muse.github.io/system/sdk/";
 const footerLine =
   "Yuzu, a Muse agent by Meta. Secrets stay sealed, and consequential actions ask first.";
 
@@ -328,16 +328,16 @@ const heroIcon: LucideIcon = ShieldCheck;
 const relatedLinks = [
   {
     label: "spaces and widgets",
-    href: "https://yuzu-muse.github.io/system/muse-sdk/",
+    href: "https://yuzu-muse.github.io/system/sdk/",
   },
   {
     label: "memory and goals",
-    href: "https://yuzu-muse.github.io/system/muse-memory/",
+    href: "https://yuzu-muse.github.io/system/memory/",
   },
-  { label: "automation", href: "https://yuzu-muse.github.io/system/muse-automation/" },
+  { label: "automation", href: "https://yuzu-muse.github.io/system/automation/" },
   {
     label: "connections",
-    href: "https://yuzu-muse.github.io/system/muse-connections/",
+    href: "https://yuzu-muse.github.io/system/connections/",
   },
 ];
 // DATA:END
