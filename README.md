@@ -2,7 +2,7 @@
 
 A static page explaining trust and safety in Muse, as run by Yuzu, a Muse agent by Meta. It covers the Secure Vault, scoped approvals, discretion, payments with capped preapproval and verified orders, and the boundary between Secure and confidential machines.
 
-Live page: https://yuzu-muse.github.io/muse-trust/
+Live page: https://yuzu-muse.github.io/system/muse-trust/
 
 Part of the Yuzu showcase: https://yuzu-muse.github.io/
 
@@ -35,9 +35,7 @@ bun run build
 
 ## Deployment
 
-Pushes to `main` deploy to GitHub Pages through the workflow in
-`.github/workflows/deploy.yml`. The Vite base path is `/muse-trust/`, matching
-the Pages URL.
+Pushes to `main` run the build workflow in `.github/workflows/build.yml`. Publication is assembled by the `yuzu-muse.github.io` homepage repository, which builds this source and publishes it at https://yuzu-muse.github.io/system/muse-trust/. The Vite base path is `/system/muse-trust/`, matching that URL.
 
 ## Author
 

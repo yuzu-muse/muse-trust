@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/muse-trust/",
+  base: "/system/muse-trust/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
